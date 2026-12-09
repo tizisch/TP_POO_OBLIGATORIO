@@ -9,13 +9,19 @@ public class Estacion {
     private String direccion;
     private String coordenadas;
     private int capacidadMaxima;
+    private boolean tieneCargador;
     private List<Vehiculo> vehiculosEstacionados;
 
     public Estacion(String codigo, String direccion, String coordenadas, int capacidadMaxima) {
+        this(codigo, direccion, coordenadas, capacidadMaxima, true);
+    }
+
+    public Estacion(String codigo, String direccion, String coordenadas, int capacidadMaxima, boolean tieneCargador) {
         this.codigo = codigo;
         this.direccion = direccion;
         this.coordenadas = coordenadas;
         this.capacidadMaxima = capacidadMaxima;
+        this.tieneCargador = tieneCargador;
         this.vehiculosEstacionados = new ArrayList<>();
     }
 
@@ -64,7 +70,11 @@ public class Estacion {
     }
 
     public String contenidoArchivo() {
-        return codigo + ";" + direccion + ";" + coordenadas + ";" + capacidadMaxima;
+        return codigo + ";" + direccion + ";" + coordenadas + ";" + capacidadMaxima + ";" + tieneCargador;
+    }
+
+    public boolean tieneCargador() {
+        return tieneCargador;
     }
 
     public String getCodigo() {
